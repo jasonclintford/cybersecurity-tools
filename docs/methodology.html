@@ -10,14 +10,26 @@
               <header>
                 <div class="wrap">
                   <strong>Cybersecurity Tools Atlas</strong>
-                  <nav><a href="./index.html">Home</a><a href="./open-source-catalog.html">Open Source</a><a href="./commercial-catalog.html">Commercial</a><a href="./ai-powered-catalog.html">AI Tools</a><a href="./methodology.html">Methodology</a></nav>
+                  <nav><a href="./index.html">Home</a><a href="./open-source/index.html">Open Source</a><a href="./commercial/index.html">Commercial</a><a href="./ai-powered/index.html">AI Tools</a><a href="./methodology.html">Methodology</a></nav>
                 </div>
               </header>
               <div class="wrap">
-                <main>
-                  <h1>Research Methodology</h1>
+                <div class="doc-shell">
+                  <aside class="doc-tools" aria-label="Page tools">
+                    <h2>Page Tools</h2>
+                    <p class="tool-hint">Use these controls to jump quickly through large documentation pages.</p>
+                    <label for="sectionJump">Jump to section or tool</label>
+                    <select id="sectionJump">
+                      <option value="">Select a section...</option>
+                    </select>
+                    <label for="pageSearch">Find tool name in this page</label>
+                    <input id="pageSearch" type="search" placeholder="Type tool name..." />
+                    <div id="searchResults" aria-live="polite"></div>
+                  </aside>
+                  <main class="doc-content" id="top" role="main" aria-label="Documentation content">
+                    <h1 id="research-methodology">Research Methodology</h1>
 <p>This documentation set is built through an automated normalization pipeline and then enriched with curated commercial and AI-focused inventories.</p>
-<h2>Data Collection Approach</h2>
+<h2 id="data-collection-approach">Data Collection Approach</h2>
 <ol>
 <li>Parse multiple established cybersecurity source lists and extract tool-name/link/description triplets.</li>
 <li>Normalize headings and descriptions into a cross-domain taxonomy spanning SOC, cloud, AppSec, IAM, OT, fraud, and AI security.</li>
@@ -25,7 +37,7 @@
 <li>Add curated commercial and AI-specific tools to fill market categories not always represented in open-source lists.</li>
 <li>Regenerate pages until total output meets the requested long-form threshold.</li>
 </ol>
-<h2>Source Lists Used</h2>
+<h2 id="source-lists-used">Source Lists Used</h2>
 <ul>
 <li><strong>Awesome Security</strong>: https://raw.githubusercontent.com/sbilly/awesome-security/master/README.md</li>
 <li><strong>Awesome Malware Analysis</strong>: https://raw.githubusercontent.com/rshipp/awesome-malware-analysis/master/README.md</li>
@@ -43,7 +55,7 @@
 <li><strong>Awesome Web Security</strong>: https://raw.githubusercontent.com/qazbnm456/awesome-web-security/master/README.md</li>
 <li><strong>Awesome SOC</strong>: https://raw.githubusercontent.com/cyb3rxp/awesome-soc/master/README.md</li>
 </ul>
-<h2>Category Coverage</h2>
+<h2 id="category-coverage">Category Coverage</h2>
 <ul>
 <li><strong>OSINT &amp; Reconnaissance:</strong> 1254 tools</li>
 <li><strong>Malware Analysis &amp; Reverse Engineering:</strong> 425 tools</li>
@@ -103,14 +115,17 @@
 <li><strong>AI / LLM Security:</strong> 1 tools</li>
 <li><strong>AI Security Education:</strong> 1 tools</li>
 </ul>
-<h2>Practical Notes</h2>
+<h2 id="practical-notes">Practical Notes</h2>
 <ul>
 <li>This guide is intentionally broad and research-focused; validate product fit with direct vendor or project documentation before procurement or production rollout.</li>
 <li>Commercial product capabilities change rapidly; treat this as a baseline map and re-check roadmap specifics during evaluations.</li>
 <li>Open-source project activity levels vary; confirm maintenance status, release cadence, and issue responsiveness before adoption.</li>
 <li>AI security capabilities are evolving quickly; include red-team testing, governance, and model risk controls in pilot phases.</li>
 </ul>
-                </main>
+                  </main>
+                </div>
               </div>
+              <button id="backToTop" class="back-to-top" type="button">Top</button>
+              <script src="./assets/site.js"></script>
             </body>
             </html>

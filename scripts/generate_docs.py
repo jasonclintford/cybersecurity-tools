@@ -7,6 +7,7 @@ import argparse
 import html
 import json
 import re
+import shutil
 import textwrap
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -94,6 +95,38 @@ CATEGORY_PLAYBOOK = {
     "General Security": "baseline hardening, monitoring integration, and defense-in-depth validation",
 }
 
+CATALOG_META = {
+    "open-source": {
+        "title": "Open-Source Cybersecurity Tools",
+        "short": "Open Source",
+        "full_page": "open-source-catalog.md",
+        "hub_dir": "open-source",
+        "description": "Community-driven tools spanning offensive, defensive, detection, response, governance, and research workflows.",
+    },
+    "commercial": {
+        "title": "Commercial Cybersecurity Tools",
+        "short": "Commercial",
+        "full_page": "commercial-catalog.md",
+        "hub_dir": "commercial",
+        "description": "Enterprise vendor landscape across SOC, cloud, identity, AppSec, data, OT, and managed security programs.",
+    },
+    "ai-powered": {
+        "title": "AI-Powered Cybersecurity Tools",
+        "short": "AI Tools",
+        "full_page": "ai-powered-catalog.md",
+        "hub_dir": "ai-powered",
+        "description": "Modern AI-native security assistants, analytics platforms, and open-source model security testing stacks.",
+    },
+}
+
+EVALUATION_CRITERIA = [
+    "Coverage depth against your highest-priority threats and compliance obligations.",
+    "Operational overhead for deployment, tuning, and long-term maintenance.",
+    "Signal quality versus analyst workload and false-positive pressure.",
+    "Integration fit with SIEM, ticketing, identity, cloud, and engineering workflows.",
+    "Governance readiness including auditability, ownership clarity, and change control.",
+]
+
 EXCLUDE_KEYWORDS = {
     "book",
     "books",
@@ -161,6 +194,15 @@ def clean_description(text: str) -> str:
     return text
 
 
+def clean_heading_text(text: str) -> str:
+    text = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]+\)", r"\1", text)
+    text = text.replace("`", "")
+    text = re.sub(r"\[[^\]]+\]", "", text)
+    text = re.sub(r"\([^)]*https?://[^)]*\)", "", text)
+    return clean_description(text)
+
+
 def should_skip(name: str, description: str) -> bool:
     joined = f"{name} {description}".lower()
     if any(word in joined for word in EXCLUDE_KEYWORDS):
@@ -179,7 +221,7 @@ def parse_markdown_tools(source_name: str, source_url: str, markdown: str, fallb
         heading_match = HEADING_RE.match(line)
         if heading_match:
             level = len(heading_match.group(1))
-            heading_text = heading_match.group(2).strip()
+            heading_text = clean_heading_text(heading_match.group(2))
             heading_stack[level] = heading_text
             for key in list(heading_stack.keys()):
                 if key > level:
@@ -257,27 +299,43 @@ def dedupe_tools(tools: Iterable[Tool]) -> List[Tool]:
 def long_form_description(tool: Tool, detail_level: int) -> str:
     base_desc = clean_description(tool.description).rstrip(".")
     workflow = CATEGORY_PLAYBOOK.get(tool.category, CATEGORY_PLAYBOOK["General Security"])
+    model_note = (
+        "As an open-source option, teams usually evaluate maintainer activity, release cadence, and community response quality."
+        if tool.model == "Open Source"
+        else "As a commercial offering, teams usually evaluate contractual support boundaries, roadmap transparency, and integration depth for enterprise operations."
+    )
+    heading_context = f"Related source context: {tool.heading_path}." if tool.heading_path else ""
 
     parts = [
-        f"{tool.name} is commonly applied in {tool.category.lower()} programs, where teams use it for {workflow}.",
-        f"Source summaries describe it as: {base_desc}.",
-        "In practice, security teams usually integrate this capability into detection engineering, validation, and response workflows so findings can be triaged consistently.",
+        f"**What it does:** {tool.name} is used in {tool.category.lower()} programs to support {workflow}. Source summaries describe it as: {base_desc}.",
+        f"**Operational value:** Security teams commonly use this capability to improve consistency between detection, investigation, and response decisions, especially when alerts, evidence collection, and triage ownership are distributed across multiple teams.",
+        f"**Typical deployment pattern:** Implementations usually start with scoped pilot coverage, baseline logging/telemetry validation, and explicit runbook mapping so analysts understand when to escalate, contain, or defer.",
+        f"**Selection considerations:** {model_note} {heading_context}".strip(),
     ]
 
     if detail_level >= 2:
         parts.append(
-            "Operational fit improves when deployment scope, log/telemetry pipelines, and ownership boundaries are defined up front between security engineering, operations, and compliance stakeholders."
+            "**Integration and governance notes:** Mature adoption usually requires ownership definitions across security engineering, operations, and compliance; without these boundaries, tooling value can be diluted by unclear remediation paths or unresolved alert backlogs."
         )
     if detail_level >= 3:
         parts.append(
-            "For mature programs, this type of tooling should be paired with documented runbooks, measurable service-level targets, and periodic control testing to verify that alerts and protections remain effective as infrastructure changes."
+            "**Program-level usage guidance:** Teams generally get the best outcomes when this tooling is paired with measurable service targets (for example, detection-to-triage and triage-to-remediation timing), periodic control validation, and post-incident feedback loops that tune detection fidelity over time."
         )
     if detail_level >= 4:
         parts.append(
-            "A practical evaluation pattern is to start with constrained pilot coverage, baseline detection quality and false-positive rates, then expand adoption only after integration, tuning, and incident feedback loops show measurable reduction in exposure or response time."
+            "**Advanced optimization approach:** A defensible rollout model is to compare pre- and post-adoption metrics against a reference threat model, then expand scope only when evidence shows reduced exposure windows, improved analyst efficiency, and stronger audit traceability for high-impact incidents."
         )
 
-    return " ".join(parts)
+    return "\n\n".join(parts)
+
+
+def category_intro_text(category: str, count: int) -> str:
+    workflow = CATEGORY_PLAYBOOK.get(category, CATEGORY_PLAYBOOK["General Security"])
+    return (
+        f"This category contains **{count}** documented tools. "
+        f"It focuses on capabilities used for {workflow}. "
+        "Use this section when building shortlists, comparing operational tradeoffs, and mapping controls to detection/response ownership."
+    )
 
 
 def group_by_category(tools: Iterable[Tool]) -> Dict[str, List[Tool]]:
@@ -305,6 +363,8 @@ def write_markdown_pages(
     detail_level: int,
 ) -> Dict[str, int]:
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    for key in CATALOG_META:
+        shutil.rmtree(DOCS_DIR / CATALOG_META[key]["hub_dir"], ignore_errors=True)
 
     open_grouped = group_by_category(open_source)
     commercial_grouped = group_by_category(commercial)
@@ -318,34 +378,41 @@ def write_markdown_pages(
         path=DOCS_DIR / "open-source-catalog.md",
         title="Open-Source Cybersecurity Tools Catalog",
         intro=(
-            "This catalog is generated from community-maintained cybersecurity lists and normalized into a single taxonomy. "
-            "Each entry includes an official link, source attribution, and a practical operations-oriented summary."
+            "This full reference catalog is generated from community-maintained cybersecurity lists and normalized into a single taxonomy. "
+            "Use it for deep research, broad market scanning, and long-form side-by-side comparison when you need maximum coverage in one place."
         ),
         grouped_tools=open_grouped,
         detail_level=detail_level,
+        catalog_key="open-source",
     )
 
     commercial_words = write_catalog_page(
         path=DOCS_DIR / "commercial-catalog.md",
         title="Commercial Cybersecurity Tools Catalog",
         intro=(
-            "This section provides a curated commercial vendor map across SOC, cloud, identity, application, network, and governance domains. "
-            "It is designed for architecture planning, comparative evaluation, and market scanning."
+            "This full reference catalog maps commercial vendors across SOC, cloud, identity, application, network, and governance domains. "
+            "Use it when evaluating enterprise support models, platform consolidation options, and integration-heavy deployment strategies."
         ),
         grouped_tools=commercial_grouped,
         detail_level=detail_level,
+        catalog_key="commercial",
     )
 
     ai_words = write_catalog_page(
         path=DOCS_DIR / "ai-powered-catalog.md",
         title="AI-Powered Cybersecurity Tools Catalog",
         intro=(
-            "This section covers modern AI-enabled security tooling, including SOC copilots, AI-native detection platforms, and open-source LLM/ML security testing stacks. "
-            "Entries are organized to support both enterprise adoption and research-driven evaluation."
+            "This full reference catalog covers modern AI-enabled security tooling, including SOC copilots, AI-native detection platforms, and open-source LLM/ML security testing stacks. "
+            "Use it to evaluate where AI can accelerate operations and where governance, safety, and control validation are still required."
         ),
         grouped_tools=ai_grouped,
         detail_level=detail_level,
+        catalog_key="ai-powered",
     )
+
+    open_hub_words = write_catalog_hub_and_category_pages("open-source", open_grouped, detail_level)
+    commercial_hub_words = write_catalog_hub_and_category_pages("commercial", commercial_grouped, detail_level)
+    ai_hub_words = write_catalog_hub_and_category_pages("ai-powered", ai_grouped, detail_level)
 
     methodology_words = write_methodology_page(source_manifest, all_category_counts)
     index_words = write_index_page(
@@ -359,27 +426,54 @@ def write_markdown_pages(
         "open_source_words": open_words,
         "commercial_words": commercial_words,
         "ai_words": ai_words,
+        "open_hub_words": open_hub_words,
+        "commercial_hub_words": commercial_hub_words,
+        "ai_hub_words": ai_hub_words,
         "methodology_words": methodology_words,
         "index_words": index_words,
     }
 
 
-def write_catalog_page(path: Path, title: str, intro: str, grouped_tools: Dict[str, List[Tool]], detail_level: int) -> int:
+def write_catalog_page(
+    path: Path,
+    title: str,
+    intro: str,
+    grouped_tools: Dict[str, List[Tool]],
+    detail_level: int,
+    catalog_key: str,
+) -> int:
+    meta = CATALOG_META[catalog_key]
     lines = [f"# {title}", "", intro, ""]
+
+    lines.extend(
+        [
+            "## Read This Page Effectively",
+            "",
+            f"If you prefer faster navigation, start with the [{meta['title']} Hub](./{meta['hub_dir']}/index.md), which breaks content into category-specific pages.",
+            "",
+            "Use these evaluation criteria when comparing tools:",
+            "",
+        ]
+    )
+    for criterion in EVALUATION_CRITERIA:
+        lines.append(f"- {criterion}")
+    lines.append("")
 
     lines.append("## Category Index")
     lines.append("")
     for category, tools in grouped_tools.items():
         anchor = slugify(category)
-        lines.append(f"- [{category} ({len(tools)})](#{anchor})")
+        lines.append(
+            f"- [{category} ({len(tools)})](#{anchor}) | [Category page](./{meta['hub_dir']}/{anchor}.md)"
+        )
     lines.append("")
 
     for category, tools in grouped_tools.items():
         lines.append(f"## {category}")
         lines.append("")
-        lines.append(
-            f"This category currently contains **{len(tools)}** documented tools. Use this section for rapid shortlist creation, architecture comparison, and integration planning."
-        )
+        lines.append(category_intro_text(category, len(tools)))
+        lines.append("")
+        lines.append(f"[Open category-focused page](./{meta['hub_dir']}/{slugify(category)}.md)")
         lines.append("")
 
         for tool in tools:
@@ -393,10 +487,96 @@ def write_catalog_page(path: Path, title: str, intro: str, grouped_tools: Dict[s
             lines.append("")
             lines.append(long_form_description(tool, detail_level))
             lines.append("")
+            lines.append("[Back to Category Index](#category-index)")
+            lines.append("")
 
     content = "\n".join(lines).strip() + "\n"
     path.write_text(content, encoding="utf-8")
     return len(WORD_RE.findall(content))
+
+
+def group_tools_by_letter(tools: List[Tool]) -> Dict[str, List[Tool]]:
+    grouped: Dict[str, List[Tool]] = defaultdict(list)
+    for tool in tools:
+        first = tool.name.strip()[:1].upper() if tool.name.strip() else "#"
+        letter = first if re.match(r"[A-Z0-9]", first) else "#"
+        grouped[letter].append(tool)
+    for letter in grouped:
+        grouped[letter] = sorted(grouped[letter], key=lambda t: t.name.lower())
+    return dict(sorted(grouped.items(), key=lambda kv: kv[0]))
+
+
+def write_catalog_hub_and_category_pages(catalog_key: str, grouped_tools: Dict[str, List[Tool]], detail_level: int) -> int:
+    meta = CATALOG_META[catalog_key]
+    hub_dir = DOCS_DIR / meta["hub_dir"]
+    hub_dir.mkdir(parents=True, exist_ok=True)
+    words = 0
+
+    hub_lines = [
+        f"# {meta['title']} Hub",
+        "",
+        meta["description"],
+        "",
+        f"- [Main Atlas](../index.md)",
+        f"- [Full {meta['short']} Reference Page](../{meta['full_page']})",
+        "",
+        "## Category Navigation",
+        "",
+        "Use category pages for faster scanning, shorter load times, and focused evaluation by domain.",
+        "",
+    ]
+
+    for category, tools in grouped_tools.items():
+        slug = slugify(category)
+        hub_lines.append(f"- [{category} ({len(tools)})](./{slug}.md)")
+
+        category_lines = [
+            f"# {meta['title']}: {category}",
+            "",
+            f"[← Back to {meta['title']} Hub](./index.md) | [Full {meta['short']} Catalog](../{meta['full_page']}) | [Main Atlas](../index.md)",
+            "",
+            category_intro_text(category, len(tools)),
+            "",
+            "## Category Evaluation Checklist",
+            "",
+        ]
+        for criterion in EVALUATION_CRITERIA:
+            category_lines.append(f"- {criterion}")
+        category_lines.extend(["", "## Jump by Name", ""])
+
+        by_letter = group_tools_by_letter(tools)
+        letter_links = [f"[{letter}](#letter-{slugify(letter)})" for letter in by_letter]
+        category_lines.append(" | ".join(letter_links))
+        category_lines.append("")
+
+        for letter, letter_tools in by_letter.items():
+            category_lines.append(f"## Letter {letter}")
+            category_lines.append("")
+            category_lines.append(f"This letter section contains **{len(letter_tools)}** tools.")
+            category_lines.append("")
+            for tool in letter_tools:
+                category_lines.append(f"### {tool.name}")
+                category_lines.append("")
+                category_lines.append(f"- **Website:** {tool.url}")
+                category_lines.append(f"- **Model:** {tool.model}")
+                category_lines.append(f"- **Category:** {tool.category}")
+                if tool.source_names:
+                    category_lines.append(f"- **Source Lists:** {', '.join(tool.source_names)}")
+                category_lines.append("")
+                category_lines.append(long_form_description(tool, detail_level))
+                category_lines.append("")
+                category_lines.append("[Back to Name Jump](#jump-by-name)")
+                category_lines.append("")
+
+        category_content = "\n".join(category_lines).strip() + "\n"
+        category_path = hub_dir / f"{slug}.md"
+        category_path.write_text(category_content, encoding="utf-8")
+        words += len(WORD_RE.findall(category_content))
+
+    hub_content = "\n".join(hub_lines).strip() + "\n"
+    (hub_dir / "index.md").write_text(hub_content, encoding="utf-8")
+    words += len(WORD_RE.findall(hub_content))
+    return words
 
 
 def write_methodology_page(source_manifest: List[dict], category_counts: Counter) -> int:
@@ -449,7 +629,9 @@ def write_index_page(open_count: int, commercial_count: int, ai_count: int, cate
     lines = [
         "# Cybersecurity Tools Atlas",
         "",
-        "A large-scale, categorized reference of open-source and commercial cybersecurity tooling, including modern AI-powered security platforms.",
+        "A large-scale, research-oriented cybersecurity tooling atlas that combines open-source ecosystems, commercial platform coverage, and modern AI security capabilities.",
+        "",
+        "The documentation is intentionally verbose and comparison-friendly so security teams can use it for architecture planning, shortlist creation, and evaluation briefings.",
         "",
         "## What This Site Contains",
         "",
@@ -458,19 +640,25 @@ def write_index_page(open_count: int, commercial_count: int, ai_count: int, cate
         f"- **AI-powered tools documented:** {ai_count}",
         f"- **Unique categories covered:** {len(categories)}",
         "",
-        "## Navigate",
+        "## Start Here (Recommended Navigation)",
         "",
-        "- [Open-Source Catalog](./open-source-catalog.html)",
-        "- [Commercial Catalog](./commercial-catalog.html)",
-        "- [AI-Powered Catalog](./ai-powered-catalog.html)",
+        "- [Open-Source Hub](./open-source/index.md)",
+        "- [Commercial Hub](./commercial/index.md)",
+        "- [AI-Powered Hub](./ai-powered/index.md)",
+        "",
+        "## Complete Reference Pages",
+        "",
+        "- [Open-Source Catalog (Single Full Page)](./open-source-catalog.md)",
+        "- [Commercial Catalog (Single Full Page)](./commercial-catalog.md)",
+        "- [AI-Powered Catalog (Single Full Page)](./ai-powered-catalog.md)",
         "- [Methodology](./methodology.html)",
         "",
         "## Suggested Use Pattern",
         "",
-        "1. Start in the open-source catalog to understand solution patterns and ecosystem diversity.",
-        "2. Move to the commercial catalog when comparing enterprise support, packaging, and integration footprints.",
-        "3. Use the AI section to identify copilots, AI-native detections, and model security validation stacks.",
-        "4. Build a shortlist by category, then evaluate against your architecture constraints and regulatory requirements.",
+        "1. Start with a hub page and choose one category aligned to your immediate threat or compliance priority.",
+        "2. Use category pages to review detailed tool entries and extract a short candidate list.",
+        "3. Use full catalog pages when you need comprehensive sweep coverage across all categories in one document.",
+        "4. Validate shortlist fit with your architecture boundaries, staffing model, and governance requirements.",
         "",
         "## GitHub Pages Hosting",
         "",
@@ -545,12 +733,14 @@ def write_site_css() -> None:
         """\
         :root {
           color-scheme: light;
-          --bg: #f4f2ed;
+          --bg: #f3f0ea;
           --paper: #ffffff;
           --ink: #1a1f24;
-          --muted: #5b6670;
-          --accent: #0a5a7f;
-          --border: #d7d2c8;
+          --muted: #4f5c66;
+          --accent: #08597f;
+          --accent-soft: #dcecf4;
+          --border: #d8d2c7;
+          --ring: #2679a3;
         }
 
         * {
@@ -560,13 +750,13 @@ def write_site_css() -> None:
         body {
           margin: 0;
           font-family: "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
-          background: radial-gradient(circle at top right, #e9efe8 0%, var(--bg) 50%, #f0ece6 100%);
+          background: radial-gradient(circle at top right, #e4ede7 0%, var(--bg) 50%, #efe9de 100%);
           color: var(--ink);
           line-height: 1.55;
         }
 
         .wrap {
-          max-width: 1100px;
+          max-width: 1320px;
           margin: 0 auto;
           padding: 2rem 1rem 4rem;
         }
@@ -593,17 +783,100 @@ def write_site_css() -> None:
           text-decoration: none;
           border: 1px solid rgba(255, 255, 255, 0.35);
           border-radius: 999px;
-          padding: 0.25rem 0.7rem;
+          padding: 0.42rem 0.82rem;
           font-size: 0.9rem;
+          line-height: 1.2;
         }
 
         nav a:hover,
         nav a:focus {
           background: rgba(255, 255, 255, 0.16);
+          outline: 2px solid rgba(255, 255, 255, 0.65);
+          outline-offset: 2px;
+        }
+
+        .doc-shell {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          align-items: start;
+        }
+
+        .doc-tools {
+          position: static;
+          background: var(--paper);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 1rem;
+          box-shadow: 0 8px 24px rgba(18, 28, 38, 0.08);
+        }
+
+        .doc-tools h2 {
+          margin: 0;
+          border-top: 0;
+          padding-top: 0;
+          font-size: 1.05rem;
+          font-family: "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
+        }
+
+        .tool-hint {
+          color: var(--muted);
+          font-size: 0.9rem;
+          margin: 0.5rem 0 0.8rem;
+        }
+
+        .doc-tools label {
+          display: block;
+          margin: 0.65rem 0 0.25rem;
+          font-size: 0.86rem;
+          color: var(--muted);
+        }
+
+        .doc-tools input,
+        .doc-tools select {
+          width: 100%;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 0.52rem 0.6rem;
+          font: inherit;
+          background: #fff;
+        }
+
+        .doc-tools input:focus,
+        .doc-tools select:focus {
+          outline: 2px solid var(--ring);
+          outline-offset: 1px;
+          border-color: var(--ring);
+        }
+
+        #searchResults {
+          margin-top: 0.7rem;
+          max-height: 48vh;
+          overflow-y: auto;
+          border-top: 1px dashed var(--border);
+          padding-top: 0.65rem;
+        }
+
+        #searchResults a {
+          display: block;
+          padding: 0.32rem 0.42rem;
+          border-radius: 6px;
+          text-decoration: none;
+        }
+
+        #searchResults a:hover,
+        #searchResults a:focus {
+          background: var(--accent-soft);
           outline: none;
         }
 
-        main {
+        #searchResults small {
+          display: block;
+          color: var(--muted);
+          font-size: 0.76rem;
+        }
+
+        .doc-content {
           background: var(--paper);
           border: 1px solid var(--border);
           border-radius: 14px;
@@ -637,6 +910,12 @@ def write_site_css() -> None:
           text-underline-offset: 2px;
         }
 
+        li a {
+          display: inline-block;
+          padding: 0.18rem 0.06rem;
+          line-height: 1.3;
+        }
+
         ul, ol {
           padding-left: 1.3rem;
         }
@@ -653,12 +932,35 @@ def write_site_css() -> None:
           overflow-x: auto;
         }
 
-        @media (max-width: 768px) {
+        .back-to-top {
+          position: fixed;
+          right: 1rem;
+          bottom: 1rem;
+          z-index: 10;
+          border: 1px solid var(--border);
+          background: #fff;
+          color: var(--ink);
+          border-radius: 999px;
+          padding: 0.45rem 0.9rem;
+          box-shadow: 0 8px 20px rgba(18, 28, 38, 0.15);
+          cursor: pointer;
+          display: none;
+        }
+
+        .back-to-top.visible {
+          display: inline-block;
+        }
+
+        @media (max-width: 900px) {
           .wrap {
             padding: 1rem 0.7rem 2rem;
           }
 
-          main {
+          .doc-tools {
+            order: -1;
+          }
+
+          .doc-content {
             padding: 1rem 0.85rem;
             border-radius: 10px;
           }
@@ -674,20 +976,113 @@ def write_site_css() -> None:
     (assets / "site.css").write_text(css, encoding="utf-8")
 
 
-def render_html_pages(markdown_paths: List[Path]) -> None:
-    nav_links = (
-        '<a href="./index.html">Home</a>'
-        '<a href="./open-source-catalog.html">Open Source</a>'
-        '<a href="./commercial-catalog.html">Commercial</a>'
-        '<a href="./ai-powered-catalog.html">AI Tools</a>'
-        '<a href="./methodology.html">Methodology</a>'
-    )
+def write_site_js() -> None:
+    js = textwrap.dedent(
+        """\
+        (() => {
+          const docRoot = document;
+          const content = docRoot.querySelector(".doc-content");
+          const jumpSelect = docRoot.querySelector("#sectionJump");
+          const searchInput = docRoot.querySelector("#pageSearch");
+          const results = docRoot.querySelector("#searchResults");
+          const topButton = docRoot.querySelector("#backToTop");
+          if (!content || !jumpSelect || !searchInput || !results || !topButton) return;
 
+          const headings = Array.from(content.querySelectorAll("h2, h3"));
+          const toolHeadings = Array.from(content.querySelectorAll("h3"));
+
+          for (const heading of headings) {
+            if (!heading.id) continue;
+            const option = document.createElement("option");
+            option.value = heading.id;
+            const prefix = heading.tagName === "H3" ? "Tool" : "Section";
+            option.textContent = `${prefix}: ${heading.textContent.trim()}`;
+            jumpSelect.appendChild(option);
+          }
+
+          jumpSelect.addEventListener("change", (event) => {
+            const id = event.target.value;
+            if (!id) return;
+            const target = docRoot.getElementById(id);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+
+          function renderResults(filtered) {
+            results.innerHTML = "";
+            if (!searchInput.value.trim()) {
+              const tip = document.createElement("small");
+              tip.textContent = "Type at least 2 characters to search tool names on this page.";
+              results.appendChild(tip);
+              return;
+            }
+            if (filtered.length === 0) {
+              const empty = document.createElement("small");
+              empty.textContent = "No tool names matched your query in this page.";
+              results.appendChild(empty);
+              return;
+            }
+            filtered.slice(0, 100).forEach((entry) => {
+              const a = document.createElement("a");
+              a.href = `#${entry.id}`;
+              a.textContent = entry.textContent.trim();
+              const meta = document.createElement("small");
+              const section = entry.closest("section")?.querySelector("h2");
+              meta.textContent = section ? `Category: ${section.textContent.trim()}` : "Tool entry";
+              a.appendChild(meta);
+              results.appendChild(a);
+            });
+          }
+
+          searchInput.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLowerCase();
+            if (query.length < 2) {
+              renderResults([]);
+              return;
+            }
+            const filtered = toolHeadings.filter((h) => h.id && h.textContent.toLowerCase().includes(query));
+            renderResults(filtered);
+          });
+
+          renderResults([]);
+
+          window.addEventListener("scroll", () => {
+            if (window.scrollY > 500) {
+              topButton.classList.add("visible");
+            } else {
+              topButton.classList.remove("visible");
+            }
+          });
+
+          topButton.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        })();
+        """
+    )
+    assets = DOCS_DIR / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    (assets / "site.js").write_text(js, encoding="utf-8")
+
+
+def render_html_pages(markdown_paths: List[Path]) -> None:
     for md_path in markdown_paths:
         md_text = md_path.read_text(encoding="utf-8")
-        md_text = md_text.replace(".md)", ".html)")
+        md_text = re.sub(r"\(([^)]+?)\.md(\#[^)]+)?\)", r"(\1.html\2)", md_text)
+        rel = md_path.relative_to(DOCS_DIR)
+        depth = len(rel.parts) - 1
+        prefix = "./" if depth == 0 else "../" * depth
+        nav_links = (
+            f'<a href="{prefix}index.html">Home</a>'
+            f'<a href="{prefix}open-source/index.html">Open Source</a>'
+            f'<a href="{prefix}commercial/index.html">Commercial</a>'
+            f'<a href="{prefix}ai-powered/index.html">AI Tools</a>'
+            f'<a href="{prefix}methodology.html">Methodology</a>'
+        )
+
         if markdown_lib:
-            body = markdown_lib.markdown(md_text, extensions=["fenced_code", "tables"])
+            body = markdown_lib.markdown(md_text, extensions=["fenced_code", "tables", "toc"])
         else:
             body = f"<pre>{html.escape(md_text)}</pre>"
 
@@ -700,7 +1095,7 @@ def render_html_pages(markdown_paths: List[Path]) -> None:
               <meta charset="utf-8">
               <meta name="viewport" content="width=device-width, initial-scale=1">
               <title>{html.escape(title)} | Cybersecurity Tools Atlas</title>
-              <link rel="stylesheet" href="./assets/site.css">
+              <link rel="stylesheet" href="{prefix}assets/site.css">
             </head>
             <body>
               <header>
@@ -710,10 +1105,25 @@ def render_html_pages(markdown_paths: List[Path]) -> None:
                 </div>
               </header>
               <div class="wrap">
-                <main>
-                  {body}
-                </main>
+                <div class="doc-shell">
+                  <aside class="doc-tools" aria-label="Page tools">
+                    <h2>Page Tools</h2>
+                    <p class="tool-hint">Use these controls to jump quickly through large documentation pages.</p>
+                    <label for="sectionJump">Jump to section or tool</label>
+                    <select id="sectionJump">
+                      <option value="">Select a section...</option>
+                    </select>
+                    <label for="pageSearch">Find tool name in this page</label>
+                    <input id="pageSearch" type="search" placeholder="Type tool name..." />
+                    <div id="searchResults" aria-live="polite"></div>
+                  </aside>
+                  <main class="doc-content" id="top" role="main" aria-label="Documentation content">
+                    {body}
+                  </main>
+                </div>
               </div>
+              <button id="backToTop" class="back-to-top" type="button">Top</button>
+              <script src="{prefix}assets/site.js"></script>
             </body>
             </html>
             """
@@ -726,14 +1136,17 @@ def write_readme(stats: dict) -> None:
         f"""\
         # Cybersecurity Tools Atlas
 
-        This project generates a GitHub Pages documentation site containing a large, categorized catalog of cybersecurity tools.
+        This project generates a GitHub Pages documentation site containing a large, categorized cybersecurity tooling atlas with improved writing depth and multi-level navigation.
 
         ## Generated Site
 
         - Entry page: `docs/index.html`
-        - Open-source catalog: `docs/open-source-catalog.html`
-        - Commercial catalog: `docs/commercial-catalog.html`
-        - AI-powered catalog: `docs/ai-powered-catalog.html`
+        - Open-source hub: `docs/open-source/index.html`
+        - Commercial hub: `docs/commercial/index.html`
+        - AI-powered hub: `docs/ai-powered/index.html`
+        - Open-source full catalog: `docs/open-source-catalog.html`
+        - Commercial full catalog: `docs/commercial-catalog.html`
+        - AI-powered full catalog: `docs/ai-powered-catalog.html`
         - Methodology: `docs/methodology.html`
 
         ## Current Build Stats
@@ -743,10 +1156,15 @@ def write_readme(stats: dict) -> None:
         - AI-powered tools: {stats['ai_tools']}
         - Total words across docs: {stats['total_words']}
         - Generation detail level: {stats['detail_level']}
+        - Open-source hub/category words: {stats['open_hub_words']}
+        - Commercial hub/category words: {stats['commercial_hub_words']}
+        - AI hub/category words: {stats['ai_hub_words']}
 
-        ## Regenerate
+        ## Regenerate (with local virtual environment)
 
         ```bash
+        python3 -m venv .venv
+        .venv/bin/pip install markdown requests
         .venv/bin/python scripts/generate_docs.py --min-words 100000
         ```
 
@@ -785,15 +1203,7 @@ def main() -> None:
             detail_level=detail_level,
         )
 
-        total_words = count_words_in_files(
-            [
-                DOCS_DIR / "index.md",
-                DOCS_DIR / "open-source-catalog.md",
-                DOCS_DIR / "commercial-catalog.md",
-                DOCS_DIR / "ai-powered-catalog.md",
-                DOCS_DIR / "methodology.md",
-            ]
-        )
+        total_words = count_words_in_files(sorted(DOCS_DIR.rglob("*.md")))
 
         stats = {
             "open_tools": len(open_source_tools),
@@ -814,15 +1224,8 @@ def main() -> None:
         )
 
     write_site_css()
-    render_html_pages(
-        [
-            DOCS_DIR / "index.md",
-            DOCS_DIR / "open-source-catalog.md",
-            DOCS_DIR / "commercial-catalog.md",
-            DOCS_DIR / "ai-powered-catalog.md",
-            DOCS_DIR / "methodology.md",
-        ]
-    )
+    write_site_js()
+    render_html_pages(sorted(DOCS_DIR.rglob("*.md")))
     write_jekyll_config()
     write_readme(stats)
 

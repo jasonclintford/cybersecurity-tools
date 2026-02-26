@@ -10,37 +10,59 @@
               <header>
                 <div class="wrap">
                   <strong>Cybersecurity Tools Atlas</strong>
-                  <nav><a href="./index.html">Home</a><a href="./open-source-catalog.html">Open Source</a><a href="./commercial-catalog.html">Commercial</a><a href="./ai-powered-catalog.html">AI Tools</a><a href="./methodology.html">Methodology</a></nav>
+                  <nav><a href="./index.html">Home</a><a href="./open-source/index.html">Open Source</a><a href="./commercial/index.html">Commercial</a><a href="./ai-powered/index.html">AI Tools</a><a href="./methodology.html">Methodology</a></nav>
                 </div>
               </header>
               <div class="wrap">
-                <main>
-                  <h1>Cybersecurity Tools Atlas</h1>
-<p>A large-scale, categorized reference of open-source and commercial cybersecurity tooling, including modern AI-powered security platforms.</p>
-<h2>What This Site Contains</h2>
+                <div class="doc-shell">
+                  <aside class="doc-tools" aria-label="Page tools">
+                    <h2>Page Tools</h2>
+                    <p class="tool-hint">Use these controls to jump quickly through large documentation pages.</p>
+                    <label for="sectionJump">Jump to section or tool</label>
+                    <select id="sectionJump">
+                      <option value="">Select a section...</option>
+                    </select>
+                    <label for="pageSearch">Find tool name in this page</label>
+                    <input id="pageSearch" type="search" placeholder="Type tool name..." />
+                    <div id="searchResults" aria-live="polite"></div>
+                  </aside>
+                  <main class="doc-content" id="top" role="main" aria-label="Documentation content">
+                    <h1 id="cybersecurity-tools-atlas">Cybersecurity Tools Atlas</h1>
+<p>A large-scale, research-oriented cybersecurity tooling atlas that combines open-source ecosystems, commercial platform coverage, and modern AI security capabilities.</p>
+<p>The documentation is intentionally verbose and comparison-friendly so security teams can use it for architecture planning, shortlist creation, and evaluation briefings.</p>
+<h2 id="what-this-site-contains">What This Site Contains</h2>
 <ul>
 <li><strong>Open-source tools documented:</strong> 4350</li>
 <li><strong>Commercial tools documented:</strong> 186</li>
 <li><strong>AI-powered tools documented:</strong> 48</li>
 <li><strong>Unique categories covered:</strong> 57</li>
 </ul>
-<h2>Navigate</h2>
+<h2 id="start-here-recommended-navigation">Start Here (Recommended Navigation)</h2>
 <ul>
-<li><a href="./open-source-catalog.html">Open-Source Catalog</a></li>
-<li><a href="./commercial-catalog.html">Commercial Catalog</a></li>
-<li><a href="./ai-powered-catalog.html">AI-Powered Catalog</a></li>
+<li><a href="./open-source/index.html">Open-Source Hub</a></li>
+<li><a href="./commercial/index.html">Commercial Hub</a></li>
+<li><a href="./ai-powered/index.html">AI-Powered Hub</a></li>
+</ul>
+<h2 id="complete-reference-pages">Complete Reference Pages</h2>
+<ul>
+<li><a href="./open-source-catalog.html">Open-Source Catalog (Single Full Page)</a></li>
+<li><a href="./commercial-catalog.html">Commercial Catalog (Single Full Page)</a></li>
+<li><a href="./ai-powered-catalog.html">AI-Powered Catalog (Single Full Page)</a></li>
 <li><a href="./methodology.html">Methodology</a></li>
 </ul>
-<h2>Suggested Use Pattern</h2>
+<h2 id="suggested-use-pattern">Suggested Use Pattern</h2>
 <ol>
-<li>Start in the open-source catalog to understand solution patterns and ecosystem diversity.</li>
-<li>Move to the commercial catalog when comparing enterprise support, packaging, and integration footprints.</li>
-<li>Use the AI section to identify copilots, AI-native detections, and model security validation stacks.</li>
-<li>Build a shortlist by category, then evaluate against your architecture constraints and regulatory requirements.</li>
+<li>Start with a hub page and choose one category aligned to your immediate threat or compliance priority.</li>
+<li>Use category pages to review detailed tool entries and extract a short candidate list.</li>
+<li>Use full catalog pages when you need comprehensive sweep coverage across all categories in one document.</li>
+<li>Validate shortlist fit with your architecture boundaries, staffing model, and governance requirements.</li>
 </ol>
-<h2>GitHub Pages Hosting</h2>
+<h2 id="github-pages-hosting">GitHub Pages Hosting</h2>
 <p>This site is designed for GitHub Pages using the <code>docs/</code> folder as the publishing source.</p>
-                </main>
+                  </main>
+                </div>
               </div>
+              <button id="backToTop" class="back-to-top" type="button">Top</button>
+              <script src="./assets/site.js"></script>
             </body>
             </html>
