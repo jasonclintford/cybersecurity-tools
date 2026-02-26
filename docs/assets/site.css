@@ -1,0 +1,124 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f2ed;
+  --paper: #ffffff;
+  --ink: #1a1f24;
+  --muted: #5b6670;
+  --accent: #0a5a7f;
+  --border: #d7d2c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(circle at top right, #e9efe8 0%, var(--bg) 50%, #f0ece6 100%);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+header {
+  background: linear-gradient(125deg, #112233, #0a5a7f);
+  color: #fff;
+  border-bottom: 4px solid #e9b949;
+}
+
+header .wrap {
+  padding: 1.5rem 1rem;
+}
+
+nav {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.7rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+nav a:hover,
+nav a:focus {
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+main {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem 1.3rem;
+  box-shadow: 0 14px 30px rgba(18, 28, 38, 0.08);
+}
+
+h1, h2, h3 {
+  font-family: "IBM Plex Serif", Georgia, serif;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.95rem;
+  margin-top: 0.5rem;
+}
+
+h2 {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.2rem;
+}
+
+h3 {
+  margin-top: 1.3rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+ul, ol {
+  padding-left: 1.3rem;
+}
+
+code, pre {
+  font-family: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+pre {
+  padding: 0.7rem;
+  border-radius: 8px;
+  background: #f4f6f8;
+  border: 1px solid #dce2e8;
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding: 1rem 0.7rem 2rem;
+  }
+
+  main {
+    padding: 1rem 0.85rem;
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+  }
+}

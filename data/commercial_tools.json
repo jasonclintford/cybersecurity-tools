@@ -1,0 +1,1124 @@
+[
+  {
+    "name": "Splunk Enterprise Security",
+    "url": "https://www.splunk.com/en_us/products/enterprise-security.html",
+    "category": "SIEM & SOC Platforms",
+    "description": "Enterprise SIEM for log analytics, correlation, threat detection, and SOC investigation workflows."
+  },
+  {
+    "name": "Microsoft Sentinel",
+    "url": "https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel",
+    "category": "SIEM & SOC Platforms",
+    "description": "Cloud-native SIEM platform for collecting telemetry, detecting threats, and orchestrating investigations."
+  },
+  {
+    "name": "Google Security Operations",
+    "url": "https://cloud.google.com/security/products/security-operations",
+    "category": "SIEM & SOC Platforms",
+    "description": "Security operations platform (including Chronicle capabilities) for detection engineering and large-scale log analytics."
+  },
+  {
+    "name": "IBM QRadar Suite",
+    "url": "https://www.ibm.com/products/qradar",
+    "category": "SIEM & SOC Platforms",
+    "description": "SIEM and analytics suite for threat detection, investigation, and compliance monitoring."
+  },
+  {
+    "name": "Securonix",
+    "url": "https://www.securonix.com/",
+    "category": "SIEM & SOC Platforms",
+    "description": "Cloud SIEM and UEBA solution focused on advanced analytics and insider risk detection."
+  },
+  {
+    "name": "Exabeam",
+    "url": "https://www.exabeam.com/",
+    "category": "SIEM & SOC Platforms",
+    "description": "Security analytics and operations platform with SIEM, behavioral analytics, and incident response tooling."
+  },
+  {
+    "name": "LogRhythm",
+    "url": "https://logrhythm.com/",
+    "category": "SIEM & SOC Platforms",
+    "description": "SIEM and security analytics platform for threat hunting, investigation, and compliance reporting."
+  },
+  {
+    "name": "Devo",
+    "url": "https://www.devo.com/",
+    "category": "SIEM & SOC Platforms",
+    "description": "Cloud-native SIEM platform optimized for high-volume data ingestion and SOC workflows."
+  },
+  {
+    "name": "Elastic Security",
+    "url": "https://www.elastic.co/security",
+    "category": "SIEM & SOC Platforms",
+    "description": "SIEM and security analytics capabilities built on Elasticsearch with advanced detection and case management options."
+  },
+  {
+    "name": "Panther",
+    "url": "https://panther.com/",
+    "category": "SIEM & SOC Platforms",
+    "description": "Cloud-native detection engineering platform with code-first analytics and SIEM use cases."
+  },
+  {
+    "name": "Hunters",
+    "url": "https://www.hunters.security/",
+    "category": "SIEM & SOC Platforms",
+    "description": "SOC platform focused on threat hunting, detection correlation, and investigation acceleration."
+  },
+  {
+    "name": "Anvilogic",
+    "url": "https://www.anvilogic.com/",
+    "category": "SIEM & SOC Platforms",
+    "description": "Detection engineering and threat analytics platform designed to operate across multiple data lakes and SIEMs."
+  },
+  {
+    "name": "Cortex XSOAR",
+    "url": "https://www.paloaltonetworks.com/cortex/cortex-xsoar",
+    "category": "SOAR & Automation",
+    "description": "Security orchestration and automation platform for incident response runbooks and SOC case workflows."
+  },
+  {
+    "name": "Splunk SOAR",
+    "url": "https://www.splunk.com/en_us/products/splunk-soar.html",
+    "category": "SOAR & Automation",
+    "description": "Playbook-driven automation for triage, enrichment, and containment activities across security tools."
+  },
+  {
+    "name": "Tines",
+    "url": "https://www.tines.com/",
+    "category": "SOAR & Automation",
+    "description": "No-code and low-code automation platform used by security teams for incident response and process automation."
+  },
+  {
+    "name": "Torq",
+    "url": "https://torq.io/",
+    "category": "SOAR & Automation",
+    "description": "Hyperautomation platform for SOC and security operations workflows with orchestration and AI-assisted actions."
+  },
+  {
+    "name": "Swimlane",
+    "url": "https://swimlane.com/",
+    "category": "SOAR & Automation",
+    "description": "SOAR and automation platform for orchestrating detections, enrichments, and response tasks."
+  },
+  {
+    "name": "D3 Security",
+    "url": "https://d3security.com/",
+    "category": "SOAR & Automation",
+    "description": "SOAR platform with case management, investigation playbooks, and response orchestration."
+  },
+  {
+    "name": "Google Security Operations SOAR",
+    "url": "https://cloud.google.com/security/products/security-operations",
+    "category": "SOAR & Automation",
+    "description": "SOAR capabilities integrated into Google security operations for automation and case management."
+  },
+  {
+    "name": "BlinkOps",
+    "url": "https://www.blinkops.com/",
+    "category": "SOAR & Automation",
+    "description": "Security automation platform for building and running cross-tool remediation and investigation workflows."
+  },
+  {
+    "name": "CrowdStrike Falcon",
+    "url": "https://www.crowdstrike.com/platform/",
+    "category": "EDR/XDR",
+    "description": "Cloud-delivered endpoint and workload protection platform with detection, response, and threat intelligence."
+  },
+  {
+    "name": "SentinelOne Singularity",
+    "url": "https://www.sentinelone.com/platform/singularity-platform/",
+    "category": "EDR/XDR",
+    "description": "Autonomous endpoint and cloud security platform for detection, response, and threat hunting."
+  },
+  {
+    "name": "Microsoft Defender for Endpoint",
+    "url": "https://www.microsoft.com/en-us/security/business/endpoint-security/microsoft-defender-endpoint",
+    "category": "EDR/XDR",
+    "description": "Endpoint security platform with prevention, detection, investigation, and automated response features."
+  },
+  {
+    "name": "Cortex XDR",
+    "url": "https://www.paloaltonetworks.com/cortex/cortex-xdr",
+    "category": "EDR/XDR",
+    "description": "Extended detection and response platform correlating endpoint, network, and cloud telemetry."
+  },
+  {
+    "name": "Trend Vision One",
+    "url": "https://www.trendmicro.com/en_us/business/products/one-platform.html",
+    "category": "EDR/XDR",
+    "description": "Cybersecurity platform combining XDR, attack surface risk management, and threat response capabilities."
+  },
+  {
+    "name": "Sophos Intercept X",
+    "url": "https://www.sophos.com/en-us/products/endpoint-antivirus",
+    "category": "EDR/XDR",
+    "description": "Endpoint protection and EDR product with exploit prevention, ransomware defense, and response tooling."
+  },
+  {
+    "name": "VMware Carbon Black",
+    "url": "https://www.vmware.com/products/security/carbon-black-cloud.html",
+    "category": "EDR/XDR",
+    "description": "Endpoint protection and EDR platform for prevention, telemetry, and incident response workflows."
+  },
+  {
+    "name": "Trellix XDR",
+    "url": "https://www.trellix.com/en-us/products/xdr.html",
+    "category": "EDR/XDR",
+    "description": "Extended detection and response platform integrating endpoint, email, and network controls."
+  },
+  {
+    "name": "Cybereason Defense Platform",
+    "url": "https://www.cybereason.com/platform",
+    "category": "EDR/XDR",
+    "description": "Endpoint-centric threat detection and response platform with hunting and remediation features."
+  },
+  {
+    "name": "BlackBerry Cylance",
+    "url": "https://www.blackberry.com/us/en/products/cylance-endpoint-security",
+    "category": "EDR/XDR",
+    "description": "AI-assisted endpoint prevention and response offerings for malware and behavioral detection."
+  },
+  {
+    "name": "Bitdefender GravityZone",
+    "url": "https://www.bitdefender.com/business/products/gravityzone-business-security-enterprise.html",
+    "category": "EDR/XDR",
+    "description": "Endpoint protection platform with EDR and risk analytics for enterprise environments."
+  },
+  {
+    "name": "ESET PROTECT Enterprise",
+    "url": "https://www.eset.com/int/business/protect-platform/",
+    "category": "EDR/XDR",
+    "description": "Endpoint security platform with EDR and centralized security management capabilities."
+  },
+  {
+    "name": "Kaspersky Next EDR",
+    "url": "https://www.kaspersky.com/enterprise-security/next-edr-expert",
+    "category": "EDR/XDR",
+    "description": "Endpoint detection and response solution for advanced threat hunting and remediation."
+  },
+  {
+    "name": "WithSecure Elements",
+    "url": "https://www.withsecure.com/en/solutions/elements",
+    "category": "EDR/XDR",
+    "description": "Unified endpoint and collaboration security platform with response and exposure capabilities."
+  },
+  {
+    "name": "Darktrace",
+    "url": "https://darktrace.com/",
+    "category": "NDR & Network Analytics",
+    "description": "AI-driven network and enterprise behavior analytics for anomaly detection and response."
+  },
+  {
+    "name": "Vectra AI",
+    "url": "https://www.vectra.ai/",
+    "category": "NDR & Network Analytics",
+    "description": "Network and identity threat detection platform focused on high-fidelity attack signal."
+  },
+  {
+    "name": "ExtraHop RevealX",
+    "url": "https://www.extrahop.com/products/revealx",
+    "category": "NDR & Network Analytics",
+    "description": "Network detection and response product for east-west visibility, threat detection, and investigation."
+  },
+  {
+    "name": "Corelight",
+    "url": "https://corelight.com/",
+    "category": "NDR & Network Analytics",
+    "description": "Network security monitoring platform built around rich telemetry and Zeek-derived analysis."
+  },
+  {
+    "name": "Arista NDR",
+    "url": "https://www.arista.com/en/solutions/network-detection-response",
+    "category": "NDR & Network Analytics",
+    "description": "Network detection and response offering based on behavioral analytics and packet-level visibility."
+  },
+  {
+    "name": "Cisco XDR",
+    "url": "https://www.cisco.com/site/us/en/products/security/xdr/index.html",
+    "category": "NDR & Network Analytics",
+    "description": "Cross-domain detection and response platform integrating network, endpoint, and identity telemetry."
+  },
+  {
+    "name": "Fidelis Elevate",
+    "url": "https://fidelissecurity.com/platform/",
+    "category": "NDR & Network Analytics",
+    "description": "Security platform combining NDR and deception with threat detection and response workflows."
+  },
+  {
+    "name": "Plixer Scrutinizer",
+    "url": "https://www.plixer.com/products/scrutinizer/",
+    "category": "NDR & Network Analytics",
+    "description": "Network traffic analytics platform for threat detection, forensics, and flow-based investigations."
+  },
+  {
+    "name": "Tenable One",
+    "url": "https://www.tenable.com/products/tenable-one",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Exposure management platform combining asset context, vulnerability data, and risk prioritization."
+  },
+  {
+    "name": "Qualys VMDR",
+    "url": "https://www.qualys.com/apps/vmdr/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Cloud vulnerability management, detection, and response platform for asset risk reduction."
+  },
+  {
+    "name": "Rapid7 InsightVM",
+    "url": "https://www.rapid7.com/products/insightvm/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Vulnerability management platform with risk scoring and remediation workflow integration."
+  },
+  {
+    "name": "BeyondTrust Vulnerability Management",
+    "url": "https://www.beyondtrust.com/products/vulnerability-management",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Vulnerability and risk management solution emphasizing remediation and prioritization."
+  },
+  {
+    "name": "Greenbone Enterprise",
+    "url": "https://www.greenbone.net/en/products/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Commercial vulnerability scanning and management offerings derived from Greenbone technology."
+  },
+  {
+    "name": "Detectify",
+    "url": "https://detectify.com/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Web and external attack surface scanning platform for security and AppSec teams."
+  },
+  {
+    "name": "Intruder",
+    "url": "https://www.intruder.io/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Continuous vulnerability scanning service with prioritization and remediation guidance."
+  },
+  {
+    "name": "Vicarius vRx",
+    "url": "https://www.vicarius.io/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Exposure remediation platform focused on vulnerability prioritization and patch alternatives."
+  },
+  {
+    "name": "Outpost24",
+    "url": "https://outpost24.com/",
+    "category": "Vulnerability & Exposure Management",
+    "description": "Attack surface and vulnerability management portfolio including scanning and exposure analytics."
+  },
+  {
+    "name": "Censys Attack Surface Management",
+    "url": "https://censys.com/platform/attack-surface-management/",
+    "category": "Attack Surface Management",
+    "description": "Internet-scale asset discovery and exposure monitoring for external attack surface risk."
+  },
+  {
+    "name": "CyCognito",
+    "url": "https://www.cycognito.com/",
+    "category": "Attack Surface Management",
+    "description": "External attack surface management platform for asset discovery and exposure prioritization."
+  },
+  {
+    "name": "Palo Alto Xpanse",
+    "url": "https://www.paloaltonetworks.com/cortex/cortex-xpanse",
+    "category": "Attack Surface Management",
+    "description": "External attack surface management and asset discovery platform for internet-facing risk reduction."
+  },
+  {
+    "name": "Bitsight",
+    "url": "https://www.bitsight.com/",
+    "category": "Attack Surface Management",
+    "description": "Security ratings and external risk visibility platform for organizations and third parties."
+  },
+  {
+    "name": "UpGuard",
+    "url": "https://www.upguard.com/",
+    "category": "Attack Surface Management",
+    "description": "External risk and vendor monitoring platform with security posture scoring and alerts."
+  },
+  {
+    "name": "IBM Randori Recon",
+    "url": "https://www.ibm.com/products/randori-recon",
+    "category": "Attack Surface Management",
+    "description": "External attack surface discovery and adversary-focused exposure management product."
+  },
+  {
+    "name": "SOCRadar Attack Surface Management",
+    "url": "https://socradar.io/attack-surface-management/",
+    "category": "Attack Surface Management",
+    "description": "Attack surface and digital risk monitoring platform for exposed asset tracking."
+  },
+  {
+    "name": "Mandiant Attack Surface Management",
+    "url": "https://cloud.google.com/security/products/attack-surface-management",
+    "category": "Attack Surface Management",
+    "description": "External exposure discovery and prioritization solution delivered through Google Cloud security portfolio."
+  },
+  {
+    "name": "Wiz",
+    "url": "https://www.wiz.io/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Cloud-native application protection platform with graph-based exposure analysis."
+  },
+  {
+    "name": "Orca Security",
+    "url": "https://orca.security/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Agentless cloud security platform for posture management, vulnerability detection, and compliance."
+  },
+  {
+    "name": "Prisma Cloud",
+    "url": "https://www.paloaltonetworks.com/prisma/cloud",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "CNAPP platform covering cloud posture, workload protection, and infrastructure-as-code risk."
+  },
+  {
+    "name": "Lacework",
+    "url": "https://www.lacework.com/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Data-driven cloud security platform for posture analytics and runtime threat detection."
+  },
+  {
+    "name": "Sysdig Secure",
+    "url": "https://sysdig.com/platform/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Cloud and container security platform for runtime detection, posture, and vulnerability insights."
+  },
+  {
+    "name": "Aqua Platform",
+    "url": "https://www.aquasec.com/products/aqua-platform/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Cloud-native security platform for containers, Kubernetes, and cloud workload protection."
+  },
+  {
+    "name": "Check Point CloudGuard",
+    "url": "https://www.checkpoint.com/cloudguard/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Cloud security portfolio with posture management and workload protection capabilities."
+  },
+  {
+    "name": "Microsoft Defender for Cloud",
+    "url": "https://azure.microsoft.com/en-us/products/defender-for-cloud",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Cloud security posture and workload protection suite integrated with Azure and multicloud environments."
+  },
+  {
+    "name": "AWS Security Hub",
+    "url": "https://aws.amazon.com/security-hub/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "AWS security posture and findings aggregation service for cloud governance and triage."
+  },
+  {
+    "name": "Google Security Command Center",
+    "url": "https://cloud.google.com/security-command-center",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Google Cloud security posture and threat detection service for cloud assets and misconfigurations."
+  },
+  {
+    "name": "Datadog Cloud SIEM",
+    "url": "https://www.datadoghq.com/product/cloud-siem/",
+    "category": "Cloud Security (CNAPP/CSPM)",
+    "description": "Cloud-native SIEM with detection rules and security analytics across infrastructure and applications."
+  },
+  {
+    "name": "Okta",
+    "url": "https://www.okta.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Identity and access management platform for SSO, MFA, and lifecycle governance."
+  },
+  {
+    "name": "Microsoft Entra ID",
+    "url": "https://www.microsoft.com/en-us/security/business/microsoft-entra",
+    "category": "Identity & Access / PAM",
+    "description": "Cloud identity platform providing authentication, conditional access, and identity governance controls."
+  },
+  {
+    "name": "Ping Identity",
+    "url": "https://www.pingidentity.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Customer and workforce identity platform for federation, authentication, and access management."
+  },
+  {
+    "name": "Duo Security",
+    "url": "https://duo.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Multi-factor authentication and zero trust access solution for workforce protection."
+  },
+  {
+    "name": "CyberArk",
+    "url": "https://www.cyberark.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Privileged access management platform for credential vaulting, session control, and identity security."
+  },
+  {
+    "name": "Delinea",
+    "url": "https://delinea.com/",
+    "category": "Identity & Access / PAM",
+    "description": "PAM and identity security platform for privileged accounts, secrets, and least privilege enforcement."
+  },
+  {
+    "name": "BeyondTrust PAM",
+    "url": "https://www.beyondtrust.com/products/privileged-access-management",
+    "category": "Identity & Access / PAM",
+    "description": "Privileged access and remote support security tools for credential control and session governance."
+  },
+  {
+    "name": "OneLogin",
+    "url": "https://www.onelogin.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Identity and access management platform with SSO, MFA, and directory integration."
+  },
+  {
+    "name": "JumpCloud",
+    "url": "https://jumpcloud.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Cloud directory and identity management platform for device and access control."
+  },
+  {
+    "name": "ForgeRock",
+    "url": "https://www.pingidentity.com/en/company/forgerock.html",
+    "category": "Identity & Access / PAM",
+    "description": "Enterprise identity platform for customer and workforce identity orchestration and governance."
+  },
+  {
+    "name": "Saviynt",
+    "url": "https://saviynt.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Identity governance and administration platform with risk-aware entitlement controls."
+  },
+  {
+    "name": "SailPoint",
+    "url": "https://www.sailpoint.com/",
+    "category": "Identity & Access / PAM",
+    "description": "Identity security platform for access governance, entitlement management, and compliance."
+  },
+  {
+    "name": "Snyk",
+    "url": "https://snyk.io/",
+    "category": "Application Security",
+    "description": "Developer-first application security platform for SCA, IaC, container, and code security testing."
+  },
+  {
+    "name": "Checkmarx One",
+    "url": "https://checkmarx.com/platform/",
+    "category": "Application Security",
+    "description": "Application security testing platform covering SAST, SCA, API security, and supply chain risk."
+  },
+  {
+    "name": "Veracode",
+    "url": "https://www.veracode.com/",
+    "category": "Application Security",
+    "description": "Cloud AppSec platform providing static, dynamic, and software composition analysis."
+  },
+  {
+    "name": "Synopsys Black Duck",
+    "url": "https://www.blackduck.com/",
+    "category": "Application Security",
+    "description": "Open source and application security portfolio for SCA, SBOM, and code risk management."
+  },
+  {
+    "name": "Mend.io",
+    "url": "https://www.mend.io/",
+    "category": "Application Security",
+    "description": "Application security platform focused on open-source dependency risk and code security workflows."
+  },
+  {
+    "name": "Contrast Security",
+    "url": "https://www.contrastsecurity.com/",
+    "category": "Application Security",
+    "description": "Runtime and code-centric application security platform with instrumentation-based analysis."
+  },
+  {
+    "name": "Invicti",
+    "url": "https://www.invicti.com/",
+    "category": "Application Security",
+    "description": "DAST platform for web application vulnerability discovery and verification."
+  },
+  {
+    "name": "Acunetix",
+    "url": "https://www.acunetix.com/",
+    "category": "Application Security",
+    "description": "Web vulnerability scanner for identifying common and advanced application security flaws."
+  },
+  {
+    "name": "Burp Suite Enterprise Edition",
+    "url": "https://portswigger.net/burp/enterprise",
+    "category": "Application Security",
+    "description": "Enterprise web application scanning solution built on Burp testing capabilities."
+  },
+  {
+    "name": "GitHub Advanced Security",
+    "url": "https://github.com/security/advanced-security",
+    "category": "Application Security",
+    "description": "Code security capabilities for GitHub repositories including secret scanning and code analysis."
+  },
+  {
+    "name": "Semgrep AppSec Platform",
+    "url": "https://semgrep.dev/products/semgrep-appsec-platform",
+    "category": "Application Security",
+    "description": "Rule-driven and AI-assisted code security platform for fast static analysis and policy enforcement."
+  },
+  {
+    "name": "SonarQube Server (Commercial Editions)",
+    "url": "https://www.sonarsource.com/products/sonarqube/",
+    "category": "Application Security",
+    "description": "Code quality and security analysis platform with enterprise governance and compliance features."
+  },
+  {
+    "name": "OpenText Fortify",
+    "url": "https://www.opentext.com/products/fortify",
+    "category": "Application Security",
+    "description": "Application security testing suite with SAST, DAST, and software assurance governance controls."
+  },
+  {
+    "name": "HCL AppScan",
+    "url": "https://www.hcl-software.com/appscan",
+    "category": "Application Security",
+    "description": "Application security testing suite supporting static, dynamic, and interactive testing models."
+  },
+  {
+    "name": "Salt Security",
+    "url": "https://salt.security/",
+    "category": "API Security",
+    "description": "API security platform for runtime threat detection, posture analysis, and risk prioritization."
+  },
+  {
+    "name": "Noname Security",
+    "url": "https://nonamesecurity.com/",
+    "category": "API Security",
+    "description": "API security solution for discovery, posture management, and active attack detection."
+  },
+  {
+    "name": "Cequence Security",
+    "url": "https://www.cequence.ai/",
+    "category": "API Security",
+    "description": "API and bot security platform for abuse detection and application traffic protection."
+  },
+  {
+    "name": "Traceable",
+    "url": "https://www.traceable.ai/",
+    "category": "API Security",
+    "description": "API security platform for API discovery, behavioral analytics, and attack blocking."
+  },
+  {
+    "name": "Wallarm",
+    "url": "https://www.wallarm.com/",
+    "category": "API Security",
+    "description": "API security and WAAP platform for API discovery, testing, and runtime protection."
+  },
+  {
+    "name": "Imperva API Security",
+    "url": "https://www.imperva.com/products/api-security/",
+    "category": "API Security",
+    "description": "API risk and attack protection offering integrated with Imperva application security controls."
+  },
+  {
+    "name": "Akamai API Security",
+    "url": "https://www.akamai.com/products/api-security",
+    "category": "API Security",
+    "description": "API threat detection and posture management delivered through Akamai application security portfolio."
+  },
+  {
+    "name": "42Crunch",
+    "url": "https://42crunch.com/",
+    "category": "API Security",
+    "description": "Shift-left and runtime API security platform centered on OpenAPI governance and compliance."
+  },
+  {
+    "name": "Cloudflare Application Security",
+    "url": "https://www.cloudflare.com/application-services/products/waf/",
+    "category": "WAAP / WAF",
+    "description": "Cloud WAAP suite with WAF, bot mitigation, API protection, and DDoS defenses."
+  },
+  {
+    "name": "Akamai App & API Protector",
+    "url": "https://www.akamai.com/products/application-and-api-protector",
+    "category": "WAAP / WAF",
+    "description": "Edge-delivered web and API protection platform with bot and DDoS mitigation capabilities."
+  },
+  {
+    "name": "Imperva WAF",
+    "url": "https://www.imperva.com/products/web-application-firewall-waf/",
+    "category": "WAAP / WAF",
+    "description": "Application firewall service for protecting web applications and APIs against known attack classes."
+  },
+  {
+    "name": "F5 Distributed Cloud WAAP",
+    "url": "https://www.f5.com/products/distributed-cloud-services/web-app-and-api-protection",
+    "category": "WAAP / WAF",
+    "description": "WAAP platform for web, API, bot, and DDoS protection across hybrid environments."
+  },
+  {
+    "name": "AWS WAF",
+    "url": "https://aws.amazon.com/waf/",
+    "category": "WAAP / WAF",
+    "description": "Managed web application firewall service for AWS-hosted and edge-delivered applications."
+  },
+  {
+    "name": "Fastly Next-Gen WAF",
+    "url": "https://www.fastly.com/products/web-application-and-api-protection",
+    "category": "WAAP / WAF",
+    "description": "Cloud WAF and API protection platform integrated with Fastly edge delivery."
+  },
+  {
+    "name": "Radware Cloud WAF",
+    "url": "https://www.radware.com/products/cloud-waf-service/",
+    "category": "WAAP / WAF",
+    "description": "Managed cloud WAF service for application protection and attack mitigation."
+  },
+  {
+    "name": "Barracuda Web Application Firewall",
+    "url": "https://www.barracuda.com/products/application-protection/waf",
+    "category": "WAAP / WAF",
+    "description": "Application firewall and API protection solution available as appliance and cloud service."
+  },
+  {
+    "name": "Proofpoint",
+    "url": "https://www.proofpoint.com/",
+    "category": "Email Security",
+    "description": "Email and human-centric security platform for phishing defense, data protection, and awareness."
+  },
+  {
+    "name": "Mimecast",
+    "url": "https://www.mimecast.com/",
+    "category": "Email Security",
+    "description": "Email security and resilience suite for phishing protection, continuity, and insider risk mitigation."
+  },
+  {
+    "name": "Abnormal Security",
+    "url": "https://abnormalsecurity.com/",
+    "category": "Email Security",
+    "description": "AI-native email security platform focused on behavioral detection of social engineering attacks."
+  },
+  {
+    "name": "Check Point Harmony Email & Collaboration",
+    "url": "https://www.checkpoint.com/harmony/email-collaboration/",
+    "category": "Email Security",
+    "description": "Cloud email security offering for phishing, account takeover, and collaboration platform protection."
+  },
+  {
+    "name": "Barracuda Email Protection",
+    "url": "https://www.barracuda.com/products/email-protection",
+    "category": "Email Security",
+    "description": "Email defense suite for spam, phishing, malware, and impersonation attack prevention."
+  },
+  {
+    "name": "Microsoft Defender for Office 365",
+    "url": "https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-defender-office-365",
+    "category": "Email Security",
+    "description": "Integrated email and collaboration threat protection for Microsoft 365 environments."
+  },
+  {
+    "name": "Cisco Secure Email",
+    "url": "https://www.cisco.com/site/us/en/products/security/email-security/index.html",
+    "category": "Email Security",
+    "description": "Secure email gateway and cloud email security services for malware and phishing prevention."
+  },
+  {
+    "name": "IRONSCALES",
+    "url": "https://ironscales.com/",
+    "category": "Email Security",
+    "description": "Email security platform emphasizing phishing detection, remediation, and user feedback loops."
+  },
+  {
+    "name": "Tessian",
+    "url": "https://www.tessian.com/",
+    "category": "Email Security",
+    "description": "Email security technology for misdirected email prevention and advanced phishing defense."
+  },
+  {
+    "name": "Netskope DLP",
+    "url": "https://www.netskope.com/products/data-loss-prevention",
+    "category": "Data Security & DLP",
+    "description": "Cloud-delivered DLP controls for SaaS, web, and private application data protection."
+  },
+  {
+    "name": "Zscaler Data Protection",
+    "url": "https://www.zscaler.com/products/data-protection",
+    "category": "Data Security & DLP",
+    "description": "Data loss prevention and data protection controls integrated with zero trust network access."
+  },
+  {
+    "name": "Symantec DLP",
+    "url": "https://www.broadcom.com/products/cybersecurity/information-protection/data-loss-prevention",
+    "category": "Data Security & DLP",
+    "description": "Enterprise data loss prevention platform for endpoint, network, and storage channels."
+  },
+  {
+    "name": "Forcepoint DLP",
+    "url": "https://www.forcepoint.com/",
+    "category": "Data Security & DLP",
+    "description": "Enterprise DLP solution for user-centric data protection and policy-based controls."
+  },
+  {
+    "name": "Nightfall",
+    "url": "https://nightfall.ai/",
+    "category": "Data Security & DLP",
+    "description": "Cloud-native data leakage prevention platform focused on SaaS and modern collaboration stacks."
+  },
+  {
+    "name": "BigID",
+    "url": "https://bigid.com/",
+    "category": "Data Security & DLP",
+    "description": "Data security, privacy, and governance platform for sensitive data discovery and classification."
+  },
+  {
+    "name": "Varonis",
+    "url": "https://www.varonis.com/",
+    "category": "Data Security & DLP",
+    "description": "Data security platform for identity-aware access analytics and threat detection on sensitive data."
+  },
+  {
+    "name": "Securiti",
+    "url": "https://securiti.ai/",
+    "category": "Data Security & DLP",
+    "description": "Data controls cloud for privacy, governance, and data security posture management."
+  },
+  {
+    "name": "Normalyze",
+    "url": "https://normalyze.ai/",
+    "category": "Data Security & DLP",
+    "description": "Data security posture management platform for cloud data discovery and risk reduction."
+  },
+  {
+    "name": "Rubrik DSPM",
+    "url": "https://www.rubrik.com/products/data-security-posture-management",
+    "category": "Data Security & DLP",
+    "description": "Data security posture management for identifying and reducing risk to sensitive data assets."
+  },
+  {
+    "name": "KnowBe4",
+    "url": "https://www.knowbe4.com/",
+    "category": "Security Awareness & Training",
+    "description": "Security awareness training and phishing simulation platform for human risk reduction."
+  },
+  {
+    "name": "Cofense",
+    "url": "https://cofense.com/",
+    "category": "Security Awareness & Training",
+    "description": "Phishing defense platform with simulation, reporting, and managed detection services."
+  },
+  {
+    "name": "Hoxhunt",
+    "url": "https://hoxhunt.com/",
+    "category": "Security Awareness & Training",
+    "description": "Adaptive security awareness platform using behavioral reinforcement and simulated attacks."
+  },
+  {
+    "name": "Proofpoint Security Awareness Training",
+    "url": "https://www.proofpoint.com/us/products/security-awareness-training",
+    "category": "Security Awareness & Training",
+    "description": "Awareness and behavior change platform for reducing phishing and social engineering risk."
+  },
+  {
+    "name": "Infosec IQ",
+    "url": "https://www.infosecinstitute.com/products/security-iq/",
+    "category": "Security Awareness & Training",
+    "description": "Security awareness and phishing simulation platform with role-based training content."
+  },
+  {
+    "name": "Living Security",
+    "url": "https://www.livingsecurity.com/",
+    "category": "Security Awareness & Training",
+    "description": "Human risk management platform combining awareness training with behavior analytics."
+  },
+  {
+    "name": "OneTrust",
+    "url": "https://www.onetrust.com/",
+    "category": "GRC & Compliance",
+    "description": "Integrated risk, privacy, and compliance management platform for governance programs."
+  },
+  {
+    "name": "Archer",
+    "url": "https://www.archerirm.com/",
+    "category": "GRC & Compliance",
+    "description": "Enterprise integrated risk management platform for governance, risk, and compliance workflows."
+  },
+  {
+    "name": "ServiceNow GRC",
+    "url": "https://www.servicenow.com/products/risk-management.html",
+    "category": "GRC & Compliance",
+    "description": "Risk and compliance management capabilities integrated into ServiceNow enterprise workflows."
+  },
+  {
+    "name": "Drata",
+    "url": "https://drata.com/",
+    "category": "GRC & Compliance",
+    "description": "Continuous compliance automation platform for frameworks such as SOC 2 and ISO 27001."
+  },
+  {
+    "name": "Vanta",
+    "url": "https://www.vanta.com/",
+    "category": "GRC & Compliance",
+    "description": "Automated security and compliance monitoring platform for startup and enterprise programs."
+  },
+  {
+    "name": "Secureframe",
+    "url": "https://secureframe.com/",
+    "category": "GRC & Compliance",
+    "description": "Compliance automation platform for audits, controls management, and evidence collection."
+  },
+  {
+    "name": "AuditBoard",
+    "url": "https://www.auditboard.com/",
+    "category": "GRC & Compliance",
+    "description": "Risk and compliance platform supporting internal audit, controls, and regulatory processes."
+  },
+  {
+    "name": "Hyperproof",
+    "url": "https://hyperproof.io/",
+    "category": "GRC & Compliance",
+    "description": "Compliance operations platform for control mapping, evidence workflows, and audit readiness."
+  },
+  {
+    "name": "SafeBreach",
+    "url": "https://www.safebreach.com/",
+    "category": "Breach & Attack Simulation",
+    "description": "Breach and attack simulation platform for continuous control validation and coverage testing."
+  },
+  {
+    "name": "AttackIQ",
+    "url": "https://www.attackiq.com/",
+    "category": "Breach & Attack Simulation",
+    "description": "Exposure validation platform for measuring defensive control effectiveness using adversary behaviors."
+  },
+  {
+    "name": "Cymulate",
+    "url": "https://cymulate.com/",
+    "category": "Breach & Attack Simulation",
+    "description": "Security validation platform for testing controls across email, endpoint, web, and cloud vectors."
+  },
+  {
+    "name": "Picus Security",
+    "url": "https://www.picussecurity.com/",
+    "category": "Breach & Attack Simulation",
+    "description": "Validation and optimization platform for detection and prevention control effectiveness."
+  },
+  {
+    "name": "Pentera",
+    "url": "https://pentera.io/",
+    "category": "Breach & Attack Simulation",
+    "description": "Automated security validation solution simulating real attack chains in production-safe ways."
+  },
+  {
+    "name": "XM Cyber",
+    "url": "https://xmcyber.com/",
+    "category": "Breach & Attack Simulation",
+    "description": "Exposure and attack path management platform for prioritizing exploitable weakness chains."
+  },
+  {
+    "name": "Horizon3.ai NodeZero",
+    "url": "https://www.horizon3.ai/platform/",
+    "category": "Breach & Attack Simulation",
+    "description": "Autonomous penetration testing platform for continuous validation of attack paths and defenses."
+  },
+  {
+    "name": "Arctic Wolf",
+    "url": "https://arcticwolf.com/",
+    "category": "MDR / Managed Security",
+    "description": "Managed detection and response service with concierge security operations and monitoring."
+  },
+  {
+    "name": "Expel",
+    "url": "https://expel.com/",
+    "category": "MDR / Managed Security",
+    "description": "Managed detection and response provider with transparent operations and cloud-native integrations."
+  },
+  {
+    "name": "Red Canary",
+    "url": "https://redcanary.com/",
+    "category": "MDR / Managed Security",
+    "description": "MDR service focused on endpoint, identity, and cloud threat detection and response."
+  },
+  {
+    "name": "ReliaQuest GreyMatter",
+    "url": "https://www.reliaquest.com/",
+    "category": "MDR / Managed Security",
+    "description": "Security operations platform and managed detection services for enterprise SOC outcomes."
+  },
+  {
+    "name": "eSentire",
+    "url": "https://www.esentire.com/",
+    "category": "MDR / Managed Security",
+    "description": "Managed detection and response services with threat response and security operations support."
+  },
+  {
+    "name": "Secureworks Taegis",
+    "url": "https://www.secureworks.com/taegis",
+    "category": "MDR / Managed Security",
+    "description": "XDR platform and MDR services for threat detection, triage, and containment."
+  },
+  {
+    "name": "Sophos MDR",
+    "url": "https://www.sophos.com/en-us/products/managed-detection-and-response",
+    "category": "MDR / Managed Security",
+    "description": "Managed threat detection and response service built around Sophos and third-party telemetry."
+  },
+  {
+    "name": "CrowdStrike Falcon Complete",
+    "url": "https://www.crowdstrike.com/services/",
+    "category": "MDR / Managed Security",
+    "description": "Fully managed endpoint protection and response service with expert-led remediation."
+  },
+  {
+    "name": "Dragos",
+    "url": "https://www.dragos.com/",
+    "category": "OT / ICS Security",
+    "description": "Industrial cybersecurity platform for OT asset visibility, threat detection, and incident response."
+  },
+  {
+    "name": "Claroty",
+    "url": "https://claroty.com/",
+    "category": "OT / ICS Security",
+    "description": "Cyber-physical systems security platform for industrial, healthcare, and critical infrastructure networks."
+  },
+  {
+    "name": "Nozomi Networks",
+    "url": "https://www.nozominetworks.com/",
+    "category": "OT / ICS Security",
+    "description": "OT and IoT security platform for asset intelligence, anomaly detection, and operational risk reduction."
+  },
+  {
+    "name": "Armis",
+    "url": "https://www.armis.com/",
+    "category": "OT / ICS Security",
+    "description": "Asset intelligence and cyber exposure management platform across IT, OT, and IoT environments."
+  },
+  {
+    "name": "Forescout",
+    "url": "https://www.forescout.com/",
+    "category": "OT / ICS Security",
+    "description": "Device visibility and control platform for enterprise, OT, and IoT security operations."
+  },
+  {
+    "name": "Tenable OT Security",
+    "url": "https://www.tenable.com/products/ot-security",
+    "category": "OT / ICS Security",
+    "description": "OT network visibility and vulnerability management solution for industrial environments."
+  },
+  {
+    "name": "TXOne Networks",
+    "url": "https://www.txone.com/",
+    "category": "OT / ICS Security",
+    "description": "OT-native endpoint and network security controls for industrial system protection."
+  },
+  {
+    "name": "SCADAfence",
+    "url": "https://www.scadafence.com/",
+    "category": "OT / ICS Security",
+    "description": "Industrial cybersecurity platform for OT monitoring and anomaly detection (Honeywell portfolio)."
+  },
+  {
+    "name": "Arkose Labs",
+    "url": "https://www.arkoselabs.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Bot and fraud prevention platform for account security, payments, and abuse mitigation."
+  },
+  {
+    "name": "Sift",
+    "url": "https://sift.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Digital trust and safety platform for fraud detection and abuse prevention workflows."
+  },
+  {
+    "name": "Fingerprint",
+    "url": "https://fingerprint.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Device intelligence platform for account protection, fraud prevention, and anti-abuse controls."
+  },
+  {
+    "name": "HUMAN Security",
+    "url": "https://www.humansecurity.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Bot and digital fraud defense platform for applications, APIs, and advertising ecosystems."
+  },
+  {
+    "name": "Feedzai",
+    "url": "https://feedzai.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "RiskOps platform for financial crime detection, anti-fraud, and transaction monitoring."
+  },
+  {
+    "name": "LexisNexis ThreatMetrix",
+    "url": "https://risk.lexisnexis.com/products/threatmetrix",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Digital identity intelligence platform for fraud prevention and transaction trust decisions."
+  },
+  {
+    "name": "BioCatch",
+    "url": "https://www.biocatch.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Behavioral biometrics platform for fraud detection and account takeover prevention."
+  },
+  {
+    "name": "Kount",
+    "url": "https://kount.com/",
+    "category": "Fraud & Abuse Prevention",
+    "description": "Digital fraud prevention platform for payments, account creation, and trust decisioning."
+  },
+  {
+    "name": "Acalvio",
+    "url": "https://www.acalvio.com/",
+    "category": "Deception Technology",
+    "description": "Deception and active defense platform for lateral movement detection and attacker diversion."
+  },
+  {
+    "name": "Illusive",
+    "url": "https://www.illusive.com/",
+    "category": "Deception Technology",
+    "description": "Identity-focused deception and exposure reduction platform for attacker disruption."
+  },
+  {
+    "name": "SentinelOne Singularity Hologram",
+    "url": "https://www.sentinelone.com/platform/singularity-hologram/",
+    "category": "Deception Technology",
+    "description": "Deception technology product for adversary engagement and early attack detection."
+  },
+  {
+    "name": "Fidelis Deception",
+    "url": "https://fidelissecurity.com/",
+    "category": "Deception Technology",
+    "description": "Deception capability integrated into Fidelis platform for threat discovery and response."
+  },
+  {
+    "name": "Smokescreen",
+    "url": "https://www.smokescreen.io/",
+    "category": "Deception Technology",
+    "description": "Cyber deception platform designed to detect and misdirect advanced attackers."
+  },
+  {
+    "name": "TrapX Security",
+    "url": "https://trapx.com/",
+    "category": "Deception Technology",
+    "description": "Deception grid technology for high-fidelity threat detection in enterprise environments."
+  },
+  {
+    "name": "HashiCorp Vault Enterprise",
+    "url": "https://www.hashicorp.com/products/vault",
+    "category": "Secrets Management",
+    "description": "Enterprise secrets management and encryption platform for credentials, certificates, and key workflows."
+  },
+  {
+    "name": "Akeyless",
+    "url": "https://www.akeyless.io/",
+    "category": "Secrets Management",
+    "description": "SaaS secrets and machine identity management platform with centralized policy controls."
+  },
+  {
+    "name": "Doppler",
+    "url": "https://www.doppler.com/",
+    "category": "Secrets Management",
+    "description": "Developer-oriented secrets management platform for environment and credential distribution."
+  },
+  {
+    "name": "1Password Extended Access Management",
+    "url": "https://1password.com/products/extended-access-management",
+    "category": "Secrets Management",
+    "description": "Access and secrets security controls for managing credentials and workforce identity risk."
+  },
+  {
+    "name": "Delinea Secret Server",
+    "url": "https://delinea.com/products/secret-server",
+    "category": "Secrets Management",
+    "description": "Enterprise privileged credential and secrets vault for rotation, auditing, and policy enforcement."
+  }
+]

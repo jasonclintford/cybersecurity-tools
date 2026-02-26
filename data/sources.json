@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Awesome Security",
+    "url": "https://raw.githubusercontent.com/sbilly/awesome-security/master/README.md",
+    "default_category": "General Security"
+  },
+  {
+    "name": "Awesome Malware Analysis",
+    "url": "https://raw.githubusercontent.com/rshipp/awesome-malware-analysis/master/README.md",
+    "default_category": "Malware Analysis"
+  },
+  {
+    "name": "Awesome Incident Response",
+    "url": "https://raw.githubusercontent.com/meirwah/awesome-incident-response/master/README.md",
+    "default_category": "Incident Response"
+  },
+  {
+    "name": "Awesome Cybersecurity Blue Team",
+    "url": "https://raw.githubusercontent.com/fabacab/awesome-cybersecurity-blueteam/master/README.md",
+    "default_category": "Blue Team"
+  },
+  {
+    "name": "Awesome Honeypots",
+    "url": "https://raw.githubusercontent.com/paralax/awesome-honeypots/master/README.md",
+    "default_category": "Deception & Honeypots"
+  },
+  {
+    "name": "Awesome Penetration Testing",
+    "url": "https://raw.githubusercontent.com/enaqx/awesome-pentest/master/README.md",
+    "default_category": "Penetration Testing"
+  },
+  {
+    "name": "Awesome OSINT",
+    "url": "https://raw.githubusercontent.com/jivoi/awesome-osint/master/README.md",
+    "default_category": "OSINT"
+  },
+  {
+    "name": "Awesome Threat Detection",
+    "url": "https://raw.githubusercontent.com/0x4D31/awesome-threat-detection/master/README.md",
+    "default_category": "Threat Detection"
+  },
+  {
+    "name": "Awesome Cyber Security Tools",
+    "url": "https://raw.githubusercontent.com/0xh3xa/awesome-cyber-security-tools/master/README.md",
+    "default_category": "General Security"
+  },
+  {
+    "name": "Awesome Hacking",
+    "url": "https://raw.githubusercontent.com/carpedm20/awesome-hacking/master/README.md",
+    "default_category": "Hacking"
+  },
+  {
+    "name": "Awesome CTF",
+    "url": "https://raw.githubusercontent.com/apsdehal/awesome-ctf/master/README.md",
+    "default_category": "CTF & Training"
+  },
+  {
+    "name": "Awesome Forensics",
+    "url": "https://raw.githubusercontent.com/cugu/awesome-forensics/master/README.md",
+    "default_category": "Digital Forensics"
+  },
+  {
+    "name": "Awesome Fuzzing",
+    "url": "https://raw.githubusercontent.com/cpuu/awesome-fuzzing/master/README.md",
+    "default_category": "Fuzzing"
+  },
+  {
+    "name": "Awesome Web Security",
+    "url": "https://raw.githubusercontent.com/qazbnm456/awesome-web-security/master/README.md",
+    "default_category": "Web Security"
+  },
+  {
+    "name": "Awesome SOC",
+    "url": "https://raw.githubusercontent.com/cyb3rxp/awesome-soc/master/README.md",
+    "default_category": "SOC Operations"
+  }
+]
